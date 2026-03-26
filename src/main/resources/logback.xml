@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>claw.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>claw.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>50MB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>200MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="LARGE_FILE_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>claw-large-files.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>claw-large-files.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>20MB</maxFileSize>
+            <maxHistory>14</maxHistory>
+            <totalSizeCap>200MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="PARSE_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>claw-parse-errors.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>claw-parse-errors.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>20MB</maxFileSize>
+            <maxHistory>14</maxHistory>
+            <totalSizeCap>200MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="INDEX_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>claw-index-errors.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>claw-index-errors.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>20MB</maxFileSize>
+            <maxHistory>14</maxHistory>
+            <totalSizeCap>200MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Silence noisy Tika/POI loggers -->
+    <logger name="org.apache.tika"  level="WARN"/>
+    <logger name="org.apache.poi"   level="WARN"/>
+    <logger name="org.apache.pdfbox" level="WARN"/>
+    <!-- PDFBox 内部操作符警告：gs/GS 资源找不到，属于 PDF 格式问题，不影响文本提取 -->
+    <logger name="org.apache.pdfbox.contentstream" level="OFF"/>
+    <logger name="org.apache.pdfbox.contentstream.operator" level="OFF"/>
+    <logger name="org.apache.pdfbox.pdmodel.font"           level="OFF"/>
+    <logger name="org.apache.pdfbox.rendering"              level="OFF"/>
+    <!-- FontBox：Format 14 cmap (Unicode Variation Sequences) 不支持，属已知问题，不影响文本提取 -->
+    <logger name="org.apache.fontbox"                       level="ERROR"/>
+    <logger name="org.apache.fontbox.ttf"                   level="OFF"/>
+    <!-- Lucene / Tika 内部噪音 -->
+    <logger name="org.apache.lucene"  level="WARN"/>
+    <logger name="org.apache.tika.parser" level="WARN"/>
+    <!-- Log4j2 桥接到 SLF4J：屏蔽 POI 本身通过 log4j2 打印的调试日志 -->
+    <logger name="org.apache.poi.util" level="ERROR"/>
+    <logger name="org.apache.poi.poifs" level="ERROR"/>
+
+    <logger name="claw.indexer.large-file" level="INFO" additivity="false">
+        <appender-ref ref="LARGE_FILE_FILE"/>
+    </logger>
+
+    <logger name="claw.indexer.parse-error" level="WARN" additivity="false">
+        <appender-ref ref="PARSE_ERROR_FILE"/>
+    </logger>
+
+    <logger name="claw.indexer.index-error" level="WARN" additivity="false">
+        <appender-ref ref="INDEX_ERROR_FILE"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>
+
